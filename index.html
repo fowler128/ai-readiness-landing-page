@@ -599,6 +599,22 @@
             left: -9999px;
         }
 
+        /* Skip Link */
+        .skip-link {
+              position: absolute;
+              left: -9999px;
+              top: auto;
+              width: 1px;
+              height: 1px;
+              overflow: hidden;
+        }
+
+        .skip-link:focus {
+              position: static;
+              width: auto;
+              height: auto;
+        }h
+
         /* Footer */
         footer {
             background: #0f172a;
@@ -640,6 +656,14 @@
             opacity: 0.5;
         }
 
+        
+        /* Accessibility: Reduce Motion */
+        @media (prefers-reduced-motion: reduce) {
+              * {
+                      animation: none !important;
+                      transition: none !important;
+              }
+        }
         /* Responsive */
         @media (max-width: 900px) {
             .solution-grid {
@@ -693,6 +717,7 @@
     </style>
 </head>
 <body>
+    <a href="#main" class="skip-link">Skip to content</a>a>
     <!-- Navigation -->
     <nav>
         <div class="nav-container">
@@ -703,7 +728,7 @@
                 <li><a href="#problem">The Problem</a></li>
                 <li><a href="#solution">What You Get</a></li>
                 <li><a href="#offer">Investment</a></li>
-                <li><a href="#contact">Book Now</a></li>
+                <li><a href="#apply">Book Now</a></li>
             </ul>
         </div>
     </nav>
@@ -714,7 +739,7 @@
             <div class="hero-label">Legal Operations AI Readiness</div>
             <h1>Stop Buying AI Tools That <span>Multiply Your Chaos</span></h1>
             <p>Most firms fail at AI not because of the tools—but because of workflow integrity and risk controls. Get your AI Readiness Scorecard and know exactly what to stabilize before you automate.</p>
-            <a href="#contact" class="cta-button">Get Your Scorecard →</a>
+            <a href="#apply" class="cta-button">Get Your Scorecard →</a>
             
             <div class="hero-proof">
                 <div class="proof-item">
@@ -861,7 +886,7 @@
                 </div>
                 
                 <div class="offer-cta">
-                    <a href="#contact" class="cta-button">Reserve Your Spot →</a>
+                    <a href="#apply" class="cta-button">Reserve Your Spot →</a>
                     <div class="deadline">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -911,29 +936,29 @@
     </section>
 
     <!-- Contact Section -->
-    <section class="contact" id="contact">
+    <section class="contact" id="apply">
         <div class="contact-container">
             <h2>Reserve Your Scorecard</h2>
             <p class="contact-subtitle">Fill out the form below and I'll send your booking link within 24 hours.</p>
             
             <div class="form-container">
                 <form id="contactForm" novalidate>
-                    <div id="formMessage" class="form-message" role="alert"></div>
+                    <div id="formMessage" class="form-message" role="alert"></div aria-live="polite">
                     <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off">
                     
                     <div class="form-group">
                         <label for="name">Full Name *</label>
-                        <input type="text" id="name" name="name" required placeholder="Jane Smith">
+                        <input type="text" id="name" name="name" required placeholder="Jane Smith autocomplete="name"">
                     </div>
                     
                     <div class="form-group">
                         <label for="email">Email Address *</label>
-                        <input type="email" id="email" name="email" required placeholder="jane@lawfirm.com">
+                        <input type="email" id="email" name="email" required placeholder="jane@lawfirm.com autocomplete="email"">
                     </div>
                     
                     <div class="form-group">
                         <label for="firm">Firm Name *</label>
-                        <input type="text" id="firm" name="firm" required placeholder="Smith & Associates">
+                        <input type="text" id="firm" name="firm" required placeholder="Smith & Associates autocomplete="organization"">
                     </div>
                     
                     <div class="form-group">
